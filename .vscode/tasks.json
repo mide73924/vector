@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Main",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-g",
+        "-I", "${workspaceFolder}/include",
+        "${workspaceFolder}/src/main.cpp",
+        "-o", "${workspaceFolder}/build/main"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Build Tests",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-g",
+        "-fsanitize=address",
+        "-I", "${workspaceFolder}/include",
+        "${workspaceFolder}/tests/test_vector.cpp",
+        "-o", "${workspaceFolder}/build/test_vector"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}
